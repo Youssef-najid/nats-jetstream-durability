@@ -1,8 +1,6 @@
 module github.com/nats-io/nats-server/v2
 
-go 1.22
-
-toolchain go1.22.8
+go 1.26.0
 
 require (
 	github.com/klauspost/compress v1.17.11
@@ -12,7 +10,7 @@ require (
 	github.com/nats-io/nkeys v0.4.9
 	github.com/nats-io/nuid v1.0.1
 	go.uber.org/automaxprocs v1.6.0
-	golang.org/x/crypto v0.31.0
-	golang.org/x/sys v0.28.0
+	golang.org/x/crypto v0.59.0
+	golang.org/x/sys v0.50.0
 	golang.org/x/time v0.8.0
 )
