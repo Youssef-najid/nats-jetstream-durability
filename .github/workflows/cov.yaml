@@ -35,7 +35,7 @@ jobs:
       - name: Convert coverage.out to coverage.lcov
         # Use commit hash here to avoid a re-tagging attack, as this is a third-party action
         # Commit 69ef3d59a24cc6e062516a73d8be123e85b15cc0 = tag v1.1.0
-        uses: jandelgado/gcov2lcov-action@69ef3d59a24cc6e062516a73d8be123e85b15cc0
+        uses: jandelgado/gcov2lcov-action@e4612787670fc5b5f49026b8c29c5569921de1db
         with:
           infile: acc.out
           working-directory: src/github.com/nats-io/nats-server
