@@ -1,11 +1,9 @@
 module github.com/nats-io/nats-server/v2
 
-go 1.22
-
-toolchain go1.22.8
+go 1.25
 
 require (
-	github.com/klauspost/compress v1.17.11
+	github.com/klauspost/compress v1.20.5
 	github.com/minio/highwayhash v1.0.3
 	github.com/nats-io/jwt/v2 v2.7.3
 	github.com/nats-io/nats.go v1.36.0
