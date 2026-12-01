@@ -7375,7 +7375,7 @@ func (fs *fileStore) Compact(seq uint64) (uint64, error) {
 		if err == errDeletedMsg {
 			// Update dmap.
 			if !smb.dmap.IsEmpty() {
-				smb.dmap.Delete(seq)
+				smb.dmap.Delete(mseq)
 			}
 		} else if sm != nil {
 			sz := fileStoreMsgSize(sm.subj, sm.hdr, sm.msg)
@@ -8395,7 +8395,7 @@ func (fs *fileStore) _writeFullState(force bool) error {
 		fs.mu.Unlock()
 	}
 
-	return nil
+	return err
 }
 
 // Stop the current filestore.
@@ -9415,7 +9415,7 @@ func init() {
 func (o *consumerFileStore) writeState(buf []byte) error {
 	// Check if we have the index file open.
 	o.mu.Lock()
-	if o.writing || len(buf) == 0 {
+	if o.writing || o.closed || len(buf) == 0 {
 		o.mu.Unlock()
 		return nil
 	}
@@ -9797,23 +9797,21 @@ func (o *consumerFileStore) Stop() error {
 	fs.RemoveConsumer(o)
 
 	if len(buf) > 0 {
-		o.waitOnFlusher()
+		o.waitOnWrites()
 		err = o.fs.writeFileWithOptionalSync(ifn, buf, defaultFilePerms)
 	}
 	return err
 }
 
-func (o *consumerFileStore) waitOnFlusher() {
-	if !o.inFlusher() {
-		return
-	}
-
-	timeout := time.Now().Add(100 * time.Millisecond)
-	for time.Now().Before(timeout) {
-		if !o.inFlusher() {
+func (o *consumerFileStore) waitOnWrites() {
+	for {
+		o.mu.Lock()
+		writing := o.writing
+		o.mu.Unlock()
+		if !writing {
 			return
 		}
-		time.Sleep(10 * time.Millisecond)
+		time.Sleep(time.Millisecond)
 	}
 }
 
